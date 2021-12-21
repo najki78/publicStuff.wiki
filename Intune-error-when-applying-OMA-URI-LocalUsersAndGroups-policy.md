@@ -25,17 +25,16 @@ Important:
 
 If, after applying the policy, you encounter on some devices...
 
-- Intune error:
-  ERROR CODE: 0x87d101f4
-  ERROR DETAILS: -2016345612 Syncml(500): The recipient encountered an unexpected condition which prevented it from fulfilling the request).
+Intune error:
+* ERROR CODE: 0x87d101f4
+* ERROR DETAILS: -2016345612 Syncml(500): The recipient encountered an unexpected condition which prevented it from fulfilling the request).
 
-- and in log files in Event Viewer -> Applications and Services Logs -> Microsoft -> Windows -> DeviceManagement-Enterprise-Diagnostics-Provider:
-  Log Name: Microsoft-DeviceManagement-Enterprise-Diagnostics-Provider/Admin
-  Source: DeviceManagement-Enterprise-Diagnostics-Provider
-  Event ID: 810
-  Level: Error
-  MDM PolicyManager: Set policy string, Policy: (Configure), Area: (LocalUsersAndGroups) ...
-  ...Result: (0x80070534) No mapping between account names and security IDs was done.
+...and in log files in Event Viewer -> Applications and Services Logs -> Microsoft -> Windows -> DeviceManagement-Enterprise-Diagnostics-Provider:
+* Log Name: Microsoft-DeviceManagement-Enterprise-Diagnostics-Provider/Admin
+* Source: DeviceManagement-Enterprise-Diagnostics-Provider
+* Event ID: 810
+* Level: Error
+* MDM PolicyManager: Set policy string, Policy: (Configure), Area: (LocalUsersAndGroups) ...Result: (0x80070534) No mapping between account names and security IDs was done.
 
 To fix the issue, first of all, ensure all account names and SIDs are correct.
 
