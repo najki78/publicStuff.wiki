@@ -49,3 +49,5 @@ If this did not solve your issue, for further troubleshooting (locally on the af
 - go to Settings -> "Access work or school", click on "Export...", it will show where the logs will be saved (it will be in a single CAB file) - or the same logs are generated from Intune -> Device -> Collect diagnostics
 - delete reg key "Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\current\device\LocalUsersAndGroups" (it will be recreated on next Sync)
 - re-sync the device by restarting "Microsoft Intune Management Extension" service (it can take more than 10 minutes after restart for the policy results to appear in the log) - or the same from Intune -> Device -> Sync
+
+Big thanks to Hossam Remawi from Microsoft Support for help!
