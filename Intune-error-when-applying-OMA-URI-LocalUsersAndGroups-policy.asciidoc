@@ -25,7 +25,7 @@ Important:
 
 If, after applying the policy, you encounter on some devices...
 
-- Intune error: 
+- Intune error:
   ERROR CODE: 0x87d101f4
   ERROR DETAILS: -2016345612 Syncml(500): The recipient encountered an unexpected condition which prevented it from fulfilling the request).
 
