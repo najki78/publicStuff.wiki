@@ -3,8 +3,7 @@ Citing from article Policy CSP - LocalUsersAndGroups (https://docs.microsoft.com
   Starting from Windows 10, version 20H2, it is recommended to use the LocalUsersandGroups policy instead of the RestrictedGroups policy. 
   Applying both the policies to the same device is unsupported and may yield unpredictable results.
 
-You want to modify the membership in local groups on your devices (e.g. local Administrators, Remote Desktop Users, Remote Managemenet Users etc).
-You create Intune Configuration profile using OMA-URI: ./Device/Vendor/MSFT/Policy/Config/LocalUsersAndGroups/Configure and provide XML file in the form Microsoft suggested.
+If you want to modify the membership in local groups on your devices (e.g. local Administrators, Remote Desktop Users, Remote Managemenet Users etc), you create Intune Configuration profile using OMA-URI: ./Device/Vendor/MSFT/Policy/Config/LocalUsersAndGroups/Configure and provide XML file in the form Microsoft suggested.
 
 Example:
 
