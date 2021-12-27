@@ -46,6 +46,9 @@ If this did not solve your issue, for further troubleshooting (locally on the af
 - see the log  in Event Viewer -> Applications and Services Logs -> Microsoft -> Windows -> DeviceManagement-Enterprise-Diagnostics-Provider
 - go to Settings -> "Access work or school", click on "Export...", it will show where the logs will be saved (it will be in a single CAB file) - or the same logs are generated from Intune -> Device -> Collect diagnostics
 - delete reg key "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\current\device\LocalUsersAndGroups" (it will be recreated on next Sync)
+- on some devices it helped me to create the following registry value (it will gets deleted once the policy is applied)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\current\device]
+"LocalUsersAndGroups_Dirty"=dword:00000001
 - re-sync the device by restarting "Microsoft Intune Management Extension" service (it can take more than 10 minutes after restart for the policy results to appear in the log) - or the same from Intune -> Device -> Sync
 
 Big thanks to Hossam Remawi from Microsoft Support for help!
