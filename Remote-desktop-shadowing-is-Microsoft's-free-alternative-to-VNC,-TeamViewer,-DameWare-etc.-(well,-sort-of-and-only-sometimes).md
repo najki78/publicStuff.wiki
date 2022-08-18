@@ -5,13 +5,21 @@ It allows IT personnel to view (and interact with) the remote desktop while lett
 Unlike _mstsc /console_, it does not lock the console view for locally logged on user, letting both local console user and remote user to see the console screen simultaneously.
 
 
-The remaining part of this article focuses on setting up Shadowing using Intune and highly recommend you see [excellent Roman Maximov's Remote Desktop Shadowing summary](https://swarm.ptsecurity.com/remote-desktop-services-shadowing/) before reading further.
+## When does it make sense to use Shadowing instead of the commercial software?
+- When you do not want to lose money on the commercial software
+- When you are fine with only core functionality and no additional bells and whistles
+- For scenarios benefiting from the Unattended mode (remotely connecting to unsupervised machines, machines on the plant shop floor, shared machines etc)
+
+> For Attended mode, requiring user approval, I would suggest Microsoft's Quick Assist as free remote control solution.
 
 
+## Operational modes
 When enabled, there are two main modes in which Shadowing might operate:
 * *Attended* - asking remote computer's console logged on user permission to establish Shadowing
-* *Unattended* - not asking for any approval (potentially dangerous from the security perspective, but very useful for the machines with no permanent presence of the user)
-Each of these modes might be configured for Full Control or View Session only. 
+* *Unattended* - not asking for any approval 
+> Unattended mode is potentially dangerous from the security perspective, but very useful for the machines with no permanent presence of the user. 
+
+Each of these modes might be configured for **Full Control** or **View Session** only. 
 
 
 ## Pros:
@@ -20,15 +28,20 @@ Each of these modes might be configured for Full Control or View Session only.
 * Works fine with Windows 10 clients, both AAD joined and Hybrid joined (assuming AD only clients as well, but not having such client for testing)
 
 ## Cons:
-* Important: In unattended mode, Shadowing offers no indication that console is being shadowed (remotely watched) and therefore might only be used on non-sensitive machines where this does not cause a security concern (e.g. Windows 10 kiosk machines on the plant shop floor etc)
-* Requires that *someone* is logged on to the console (the console is logged off, you can still use traditional *mstsc /console* Remote Desktop, if enabled)
+* **Important:** In unattended mode, Shadowing offers no indication that console is being shadowed (remotely watched) and therefore might only be used on non-sensitive machines where this does not cause a security concern (e.g. shared Windows 10 machines on the shop floor etc)
+* In unattended mode, Shadowing requires that *someone* is logged on to the console (if the console is logged off, you can still use traditional *mstsc /console* Remote Desktop, if enabled)
 * The console session cannot be locked (you have to ensure lock screen is disabled - proactive remediation script below handles that)
 * Access is allowed only to members of local Administrators on the remote machine (there is a workaround using WMIC documented [here](http://microsoftplatform.blogspot.com/2013/07/detailed-walkthrough-on-remote-control.html), however I have not tested it myself, please leave a comment if you have)
 * No additional functionality comparing to 3rd party products (no chat with console user, file transfer etc)
 * The feature is unreliable at times (local firewall issue or providing distorted image when Shadowing)
 
 
-# Enabling Shadowing on the remote computer
+# Implementation
+The remaining part of this article focuses on setting up Shadowing using Intune and highly recommend you see [excellent Roman Maximov's Remote Desktop Shadowing summary](https://swarm.ptsecurity.com/remote-desktop-services-shadowing/) before reading further.
+
+
+
+## Enabling Shadowing on the remote computer
 The scripts below configure Shadowing for the *Full control without user approval* scenario (unattended mode).
 
 
@@ -39,13 +52,13 @@ The scripts below configure Shadowing for the *Full control without user approva
 
 
 
-## Enabling required services on the Windows client
+### Enabling required services on the Windows client
 If you want to enable Shadowing using Intune, you can use these proactive remediations. Apart from enabling Shadowing, the script disables Lock screen functionality. The scripts run in SYSTEM context (Run this script using the logged-on credentials: No). The device has to be restarted after first run of the script to take the changes into effect.
 * [GitHub - Proactive remediation - RemoteDesktopShadowing-Enable - Detection](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Detection%20%5Bpublic%5D.ps1)
 * [GitHub - Proactive remediation - RemoteDesktopShadowing-Enable - Remediation](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Remediation%20%5Bpublic%5D.ps1)
 
 
-## Enabling local Windows firewall exceptions
+### Enabling local Windows firewall exceptions
 Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager admin center -> Endpoint security -> Manage - Firewall) with these rules enabled:
 
 1. Name: **Remote Desktop - Shadow (TCP-In) - %SystemRoot%\system32\RdpSa.exe**
@@ -131,7 +144,7 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 
 
 
-# Launching Shadowing session
+## Launching Shadowing session
 If you can do without a fancy GUI application and are fine with text mode interface, after enabling Shadowing on the remote machine(s), follow these steps to initiate Shadowing connection from your computer:
 
 
