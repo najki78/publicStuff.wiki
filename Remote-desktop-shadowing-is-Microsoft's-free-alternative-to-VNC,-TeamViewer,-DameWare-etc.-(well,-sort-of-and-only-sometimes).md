@@ -8,7 +8,7 @@ Unlike _mstsc /console_, it does not lock the console view for locally logged on
 ## When does it make sense to use Shadowing instead of the commercial software?
 - When you do not want to lose money on the commercial software
 - When you are fine with only core functionality and no additional bells and whistles
-- For scenarios benefiting from the Unattended mode (remotely connecting to unsupervised machines, machines on the plant shop floor, shared machines etc)
+- For scenarios benefiting from the Unattended mode (remotely connecting to unsupervised machines with configured autologon, kiosks, machines on the plant shop floor, shared machines etc)
 
 > For Attended mode, requiring user approval, I would suggest Microsoft's Quick Assist as free remote control solution.
 
@@ -161,12 +161,44 @@ If you can do without a fancy GUI application and are fine with text mode interf
 
 > If not and you need to start LaunchShadowSession.exe under different credentials:
 > - Hold Shift key and right click on the launchShadowSession.exe file. From the right-click context menu, select Run as different user. 
-> - Enter the credentials of the account that is a member of local Administrators group on the kiosk PC. If such account is in AzureAD, use the form AzureAD\userPrincipalName (e.g. AzureAD\adminUser@mydomain.com).
+> - Enter the credentials of the account that is a member of local Administrators group on the remote machine. If such account is in AzureAD, use the form AzureAD\userPrincipalName (e.g. AzureAD\adminUser@mydomain.com).
 > - Enter the name / IP address of the remote machine. The shadowing session will be initiated. The console user will NOT be notified you have started to shadow him/her.
 
 **Tip:** To disconnect from a user session and exit the Shadow mode, press ALT+* on your machine or Ctrl+* on the remote machine (if no alternative combinations are set).
 
 **Important:** If nobody is logged on the console or the device is locked, the shadowing session cannot be established.
+
+
+
+# Troubleshooting
+## I cannot interact with the session anymore. What happened?
+Most probably the screen saver kicked in and locked the console user session. You cannot continue unless someone physically unlocks the computer (or you forcibly log off the session). 
+
+
+Disable screen saver on the device. We had a case opened with Microsoft Support to solve the issue. Although the screen saver should not block remote desktop shadowing, it apparently sometimes does.
+
+![image](https://user-images.githubusercontent.com/48955715/185445375-a327717a-3532-4765-acbd-d38d38d604b3.png)
+
+
+
+## I am getting Shadow Error message while connecting. How to fix it?
+Most probably the console user session got stuck when logging off, the console session must be forcibly logged off. 
+
+![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
+
+To forcibly log off the console session on the remote machine, start *cmd.exe* with the credentials of the account that is a member of local Administrators group on the remote machine:
+> Run “quser console /server:<remote machine name>” command.
+> Identify session ID associated with console session.
+> Run “logoff <sessionID> /server:<remote machine name>”.
+
+
+## **Error 0x000006BA enumerating sessionnames, Error [1722]:The RPC server is unavailable.** when establishing shadowing session
+Still working on this one, suspecting local firewall related issues. If you have an idea, please share in the comments.
+
+
+## **Error 0x00000721 enumerating sessionnames, Error [1825]:A security package specific error occurred.** when establishing shadowing session 
+Use IP address of the device instead of the device name (Netbios or FQDN). The LaunchShadowSession script uses IP address and hopefully you never see such an error.
+
 
 
 # All links mentioned in the article:
