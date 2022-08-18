@@ -31,19 +31,75 @@ Each of these modes might be configured for Full Control or View Session only.
 # Enabling Shadowing on the remote computer
 The scripts below configure Shadowing for the *Full control without user approval* scenario (unattended mode).
 
+
 > For Attended mode (with user approval), there are few modifications needed to the scripts:
-> - removing creation of the scheduled task "Disable Lock Screen" that ensure the screen is never locked,
-> - removing "AllowLockScreen" registry key that is disabling Lock screen and
-> - changing the "Shadow" registry value from "2" (*Full control without user approval*) to either "1" (*Full control with user’s permission*) or "3" (*View session with user’s permission*)
+> - changing the `Shadow` registry value from "2" (*Full control without user approval*) to either "1" (*Full control with user’s permission*) or "3" (*View session with user’s permission*),
+> - removing `AllowLockScreen` registry key that is disabling Lock screen and
+> - removing creation of the scheduled task "Disable Lock Screen" (that ensures the screen is never locked).
+
 
 
 ## Enabling required services on the Windows client
-If you want to enable Shadowing using Intune, you can use these proactive remediations. Apart from enabling Shadowing, the script disables Lock screen functionality. The scripts run in SYSTEM context (Run this script using the logged-on credentials: No).
-* [Proactive remediation - RemoteDesktopShadowing-Enable - Detection](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Detection%20%5Bpublic%5D.ps1)
-* [Proactive remediation - RemoteDesktopShadowing-Enable - Remediation](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Remediation%20%5Bpublic%5D.ps1)
+If you want to enable Shadowing using Intune, you can use these proactive remediations. Apart from enabling Shadowing, the script disables Lock screen functionality. The scripts run in SYSTEM context (Run this script using the logged-on credentials: No). The device has to be restarted after first run of the script to take the changes into effect.
+* [GitHub - Proactive remediation - RemoteDesktopShadowing-Enable - Detection](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Detection%20%5Bpublic%5D.ps1)
+* [GitHub - Proactive remediation - RemoteDesktopShadowing-Enable - Remediation](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Remediation%20%5Bpublic%5D.ps1)
+
+
+## Enabling local Windows firewall exceptions
+Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager admin center -> Endpoint security -> Manage - Firewall) with these rules enabled:
+
+1. Name: **Remote Desktop - Shadow (TCP-In) - %SystemRoot%\system32\RdpSa.exe**
+
+> Interface Types: Lan, Wireless
+
+> File Path: %SystemRoot%\system32\RdpSa.exe
+
+> Network Types: FWPROFILETYPEDOMAIN: This value represents the profile for networks that are connected to domains., FWPROFILETYPESTANDARD: This value represents the standard profile for networks. These networks are classified as private by the administrators in the server host. The classification happens the first time the host connects to the network. Usually these networks are behind Network Address Translation (NAT) devices, routers, and other edge devices, and they are in a private location, such as a home or an office. AND FWPROFILETYPEPRIVATE: This value represents the profile for private networks, which is represented by the same value as that used for FWPROFILETYPESTANDARD.
+
+> Direction: The rule applies to inbound traffic.
+
+> "Service Name" has been set to not configured
+
+> "Local Port Ranges" has been set to not configured
+
+> Action: Allow
+
+> Description: Inbound rule for the Remote Desktop service to allow shadowing of an existing Remote Desktop session. (TCP-In)
+
+> Protocol: 6
+
+
+
+2. Name: **File and Printer Sharing (SMB-In) - 445/tcp**
+
+> Interface Types: Wireless, Lan
+
+> "File Path" has been set to not configured
+
+> Network Types: FWPROFILETYPEDOMAIN: This value represents the profile for networks that are connected to domains., FWPROFILETYPESTANDARD: This value represents the standard profile for networks. These networks are classified as private by the administrators in the server host. The classification happens the first time the host connects to the network. Usually these networks are behind Network Address Translation (NAT) devices, routers, and other edge devices, and they are in a private location, such as a home or an office. AND FWPROFILETYPEPRIVATE: This value represents the profile for private networks, which is represented by the same value as that used for FWPROFILETYPESTANDARD.
+
+> Direction: The rule applies to inbound traffic.
+
+> "Service Name" has been set to not configured
+
+> "Local Port Ranges" has been set to not configured ---> changed to 445/tcp [2022-08-17 Lubos]
+
+> Action: Allow
+
+> Description: Inbound rule for File and Printer Sharing to allow Server Message Block transmission and reception via Named Pipes. [TCP 445]
+
+> Protocol: 6
+
+
+
+
 
 ### How to verify Shadowing is enabled on the target computer
 1. Check if the following registry entries are present:
+
+`[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData]`
+
+`"AllowLockScreen"=dword:00000000`
 
 `[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server]`
 
@@ -52,6 +108,7 @@ If you want to enable Shadowing using Intune, you can use these proactive remedi
 `[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services]`
 
 `"Shadow"=dword:00000002`
+
 
 > The allowed values for "Shadow" are:
 
@@ -65,15 +122,14 @@ If you want to enable Shadowing using Intune, you can use these proactive remedi
 
 > 4 — view session without user’s permission.
 
-`[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData]`
-`"AllowLockScreen"=dword:00000000`
 
-2.	Verify in the Task Scheduler the existence of the scheduled task “Disable Lock Screen”. It runs on user logon and after the session is unlocked and re-sets "AllowLockScreen"=dword:00000000 (otherwise the value is changed to “1“ by the system).
+2. Verify in the Task Scheduler the existence of the scheduled task “Disable Lock Screen”. It runs on user logon and after the session is unlocked and re-sets `"AllowLockScreen"=dword:00000000` (otherwise the value is changed to “1“ by the system).
 
 
+3. Start **Windows Defender Firewall with Advanced Security console** - *wf.msc* (Run As Administrator) and in Monitoring -> Firewall, check the firewall rules "Remote Desktop - Shadow (TCP-In) - %SystemRoot%\system32\RdpSa.exe" and  "File and Printer Sharing (SMB-In) - 445/tcp" are enabled.
 
-## Enabling local Windows firewall exceptions
-...
+
+
 
 # Launching Shadowing session
 The script below provides instruction how to convert it into EXE file. 
@@ -95,7 +151,7 @@ o	Important: If nobody is logged on the kiosk PC (on the console), the shadowing
 
 
 
-[Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/LaunchShadowSession%20%5Bpublic%5D.ps1)
+[GitHub - Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/LaunchShadowSession%20%5Bpublic%5D.ps1)
 
 # All links mentioned in the article:
 <https://social.technet.microsoft.com/wiki/contents/articles/19804.remote-desktop-services-session-shadowing.aspx>
