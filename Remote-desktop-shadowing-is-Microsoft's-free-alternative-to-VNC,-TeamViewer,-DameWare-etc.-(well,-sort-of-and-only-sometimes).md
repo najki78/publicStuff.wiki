@@ -31,6 +31,8 @@ Each of these modes might be configured for Full Control or View Session only.
 # Enabling Shadowing on the remote computer
 
 Scenario: Full control without user approval
+Unattended
+for Attended, remove scheduled tasks, lock screen, reg value..."Shadow"=dword:00000001 (full control with user’s permission) or "Shadow"=dword:00000003 (view session with user’s permission)
 
 
 ## Enabling required services on the Windows client
