@@ -15,25 +15,75 @@ Each of these modes might be configured for Full Control or View Session only.
 
 
 ## Pros:
-* free (built in Windows Client OS)
-* built on Remote Desktop Services (even using *mstsc.exe* client to connect)
+* Free (built in Windows Client OS)
+* Built on Remote Desktop Services (even using *mstsc.exe* client to connect)
+* Works fine with Windows 10 clients, both AAD joined and Hybrid joined (not having AD only clients to test)
 
 ## Cons:
 * Important: In unattended mode, Shadowing offers no indication that console is being shadowed (remotely watched) and therefore might only be used on non-sensitive machines where this does not cause a security concern (e.g. Windows 10 kiosk machines on the plant shop floor etc)
-* Requires that *someone* is logged on to the console (when the console is logged off, you can still use Remote Desktop, if enabled)
-* The console session cannot be locked (you have to ensure lock screen is disabled - scripts below handle that)
+* Requires that *someone* is logged on to the console (the console is logged off, you can still use traditional *mstsc /console* Remote Desktop, if enabled)
+* The console session cannot be locked (you have to ensure lock screen is disabled - proactive remediation script below handles that)
 * Access is allowed only to members of local Administrators on the remote machine (there is a workaround using WMIC documented [here](http://microsoftplatform.blogspot.com/2013/07/detailed-walkthrough-on-remote-control.html), however I have not tested it myself, please leave a comment if you have)
 * No additional functionality comparing to 3rd party products (no chat with console user, file transfer etc)
 * The feature is unreliable at times (local firewall issue or providing distorted image when Shadowing)
 
 
 # Enabling Shadowing on the remote computer
+
+Scenario: Full control without user approval
+
+
+## Enabling required services on the Windows client
 If you want to enable Shadowing using Intune, you can use these proactive remediations. Apart from enabling Shadowing, the script disables Lock screen functionality:
 * [Proactive remediation - RemoteDesktopShadowing-Enable - Detection](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Detection%20%5Bpublic%5D.ps1)
 * [Proactive remediation - RemoteDesktopShadowing-Enable - Remediation](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Remediation%20%5Bpublic%5D.ps1)
 
+### How to verify Shadowing is enabled on the target computer
+1.	Check if the following registry entries are present:
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server]
+"AllowRemoteRPC"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services]
+"Shadow"=dword:00000002
+
+The allowed values are:
+	0 – disable remote control;
+	1 — full control with user’s permission;
+	2 — full control without user’s permission;
+	3 — view session with user’s permission;
+	4 — view session without user’s permission.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData]
+"AllowLockScreen"=dword:00000000
+
+2.	Verify in the Task Scheduler the existence of the scheduled task “Disable Lock Screen”. It runs on user logon and after the session is unlocked and re-sets "AllowLockScreen"=dword:00000000 (otherwise the value is changed to “1“ by the system).
+
+
+
+## Enabling local Windows firewall exceptions
+...
 
 # Launching Shadowing session
+The script below provides instruction how to convert it into EXE file. 
+
+Once you have your LaunchShadowSession.exe ready, 
+
+2.	Hold Shift key and right click on the launchShadowSession.exe file. From the right-click context menu, select Run as different user. 
+•	The Field Engineer’s SA account that is a member of local Administrators group on the kiosk PC 
+
+3.	Enter your SA credentials in the AzureAD\serverAccessAccount@clarios.com (or AzureAD\serverAccessAccount@oneclarios.com) form, depending on your account.
+
+Note: This step replaces remembering VNC password and ensures only local Admins on the target machine are able to shadow the target machine.
+
+4.	Enter the name / IP address of the kiosk PC configured earlier. The shadowing session will be initiated. The kiosk user will NOT be notified you have started to shadow him/her.
+
+Tip. To disconnect from a user session and exit the Shadow mode, press ALT+* on the Field Engineer’s workstation or Ctrl+* on the target PC (if no alternative combinations are set).
+
+o	Important: If nobody is logged on the kiosk PC (on the console), the shadowing session cannot be established.
+
+
+
 [Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/LaunchShadowSession%20%5Bpublic%5D.ps1)
 
 # All links mentioned in the article:
