@@ -1,5 +1,5 @@
-# Remote desktop shadowing
-Remote desktop shadowing (also called shadow session mode) is one of the lesser known [Windows features](https://social.technet.microsoft.com/wiki/contents/articles/19804.remote-desktop-services-session-shadowing.aspx) that enables connecting to the remote computer “console” using RDP. 
+# Remote desktop services shadowing (also called shadow session mode)
+Remote desktop services shadowing (from now on *Shadowing*) is one of the lesser known [Windows features](https://social.technet.microsoft.com/wiki/contents/articles/19804.remote-desktop-services-session-shadowing.aspx) that enables connecting to the remote computer “console” using RDP. 
 
 It allows IT personnel to view (and interact with) the remote desktop while letting the screen visible to the personnel behind the console.
 Unlike _mstsc /console_, it does not lock the console view for locally logged on user, letting both local console user and remote user to see the console screen simultaneously.
@@ -16,7 +16,7 @@ Each of these modes might be configured for Full Control or View Session only.
 
 ## Pros:
 * Free (built in Windows Client OS)
-* Built on Remote Desktop Services (even using *mstsc.exe* client to connect)
+* Built on Remote Desktop Services (even using *mstsc.exe* client to connect) - although (surprisingly) doesn’t use RDP 3389/TCP port for incoming traffic
 * Works fine with Windows 10 clients, both AAD joined and Hybrid joined (assuming AD only clients as well, but not having such client for testing)
 
 ## Cons:
@@ -94,7 +94,7 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 
 
 
-### How to verify Shadowing is enabled on the target computer
+### How to verify Shadowing is enabled on the remote computer
 1. Check if the following registry entries are present:
 
 `[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData]`
@@ -132,26 +132,29 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 
 
 # Launching Shadowing session
-The script below provides instruction how to convert it into EXE file. 
-
-Once you have your LaunchShadowSession.exe ready, 
-
-2.	Hold Shift key and right click on the launchShadowSession.exe file. From the right-click context menu, select Run as different user. 
-•	The Field Engineer’s SA account that is a member of local Administrators group on the kiosk PC 
-
-3.	Enter your SA credentials in the AzureAD\serverAccessAccount@clarios.com (or AzureAD\serverAccessAccount@oneclarios.com) form, depending on your account.
-
-Note: This step replaces remembering VNC password and ensures only local Admins on the target machine are able to shadow the target machine.
-
-4.	Enter the name / IP address of the kiosk PC configured earlier. The shadowing session will be initiated. The kiosk user will NOT be notified you have started to shadow him/her.
-
-Tip. To disconnect from a user session and exit the Shadow mode, press ALT+* on the Field Engineer’s workstation or Ctrl+* on the target PC (if no alternative combinations are set).
-
-o	Important: If nobody is logged on the kiosk PC (on the console), the shadowing session cannot be established.
+If you can do without a fancy GUI application and are fine with text mode interface, after enabling Shadowing on the remote machine(s), follow these steps to initiate Shadowing connection from your computer:
 
 
+1. Download [GitHub - Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/LaunchShadowSession%20%5Bpublic%5D.ps1) script.
 
-[GitHub - Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/LaunchShadowSession%20%5Bpublic%5D.ps1)
+2. Convert the script into an executable file: 
+
+`Install-Module ps2exe`
+
+`Invoke-ps2exe "LaunchShadowSession [public].ps1"`
+
+
+3. Once you have your LaunchShadowSession.exe ready, start it with the credentials that are member of the local Administrators group on the remote machine. If your locally logged on user is a member of the remote machine Administrators group, go ahead and start *LaunchShadowSession.exe*. 
+
+> If not and you need to start LaunchShadowSession.exe under different credentials:
+> - Hold Shift key and right click on the launchShadowSession.exe file. From the right-click context menu, select Run as different user. 
+> - Enter the credentials of the account that is a member of local Administrators group on the kiosk PC. If such account is in AzureAD, use the form AzureAD\userPrincipalName (e.g. AzureAD\adminUser@mydomain.com).
+> - Enter the name / IP address of the remote machine. The shadowing session will be initiated. The console user will NOT be notified you have started to shadow him/her.
+
+**Tip:** To disconnect from a user session and exit the Shadow mode, press ALT+* on your machine or Ctrl+* on the remote machine (if no alternative combinations are set).
+
+**Important:** If nobody is logged on the console or the device is locked, the shadowing session cannot be established.
+
 
 # All links mentioned in the article:
 <https://social.technet.microsoft.com/wiki/contents/articles/19804.remote-desktop-services-session-shadowing.aspx>
