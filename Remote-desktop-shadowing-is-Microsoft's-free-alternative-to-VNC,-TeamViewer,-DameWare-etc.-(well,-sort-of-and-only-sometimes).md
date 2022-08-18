@@ -1,30 +1,22 @@
 # Remote desktop shadowing
 Remote desktop shadowing (also called shadow session mode) is built-in Windows feature (mirroring the remote computer “console” using RDP). 
+
 Allows IT personnel to view and interact with the remote desktop while letting the screen visible to the onsite personnel.
 Unlike _mstsc /console_, it does not lock the console view for locally logged on user. Allows both local console user and remote user to see the console screen simultaneously.
 
-Microsoft is not pushing this feature much, luckily the Internet provides enough information for you to make it work.
+
 The remaining part of this article focuses on setting up Shadowing using Intune and highly recommend you see [excellent Roman Maximov's Remote Desktop Shadowing summary](https://swarm.ptsecurity.com/remote-desktop-services-shadowing/) before reading further.
 
 
-
-There are two main 
-0 – No remote control allowed;
-1 – Full Control with user’s permission;
-2 – Full Control without user’s permission;
-3 – View Session with user’s permission;
-4 – View Session without user’s permission.
-
-
-
-
-
+When enabled, there are two main modes in which Shadowing might operate:
+* *Attended* - asking remote computer's console logged on user permission to establish Shadowing
+* *Unattended* - not asking for any approval (potentially dangerous from the security perspective, but very useful for the machines with no permanent presence of the user)
+Each of these modes might be configured for Full Control or View Session only. 
 
 
 ## Pros:
 * free (built in Windows Client OS)
 * built on Remote Desktop Services (even using same mstsc.exe client to connect)
-* It can be configured not to require an approval of the console user to connect (therefore suitable for the machines with no permanent presence of the user)
 
 And now some bad news. Shadowing is useful only in a few limited scenarios.
 
