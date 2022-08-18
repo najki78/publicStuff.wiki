@@ -1,5 +1,5 @@
 # Remote desktop shadowing
-Remote desktop shadowing (also called shadow session mode) is one of the lesser known [Windows features](https://social.technet.microsoft.com/wiki/contents/articles/19804.remote-desktop-services-session-shadowing.aspx) that enables mirroring of the remote computer “console” using RDP. 
+Remote desktop shadowing (also called shadow session mode) is one of the lesser known [Windows features](https://social.technet.microsoft.com/wiki/contents/articles/19804.remote-desktop-services-session-shadowing.aspx) that enables connecting to the remote computer “console” using RDP. 
 
 It allows IT personnel to view (and interact with) the remote desktop while letting the screen visible to the personnel behind the console.
 Unlike _mstsc /console_, it does not lock the console view for locally logged on user, letting both local console user and remote user to see the console screen simultaneously.
@@ -29,10 +29,12 @@ Each of these modes might be configured for Full Control or View Session only.
 
 
 # Enabling Shadowing on the remote computer
+The scripts below configure Shadowing for the *Full control without user approval* scenario (unattended mode).
 
-Scenario: Full control without user approval
-Unattended
-for Attended, remove scheduled tasks, lock screen, reg value..."Shadow"=dword:00000001 (full control with user’s permission) or "Shadow"=dword:00000003 (view session with user’s permission)
+For Attended mode (with user approval), there are few modifications needed to the scripts:
+- removing creation of the scheduled task "Disable Lock Screen" that ensure the screen is never locked,
+- removing "AllowLockScreen" registry key that is disabling Lock screen,
+- and changing the "Shadow" registry value from "2" (*Full control without user approval*) to either "1" (*Full control with user’s permission*) or "3" (*View session with user’s permission*)
 
 
 ## Enabling required services on the Windows client
