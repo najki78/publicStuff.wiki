@@ -17,7 +17,7 @@ Each of these modes might be configured for Full Control or View Session only.
 ## Pros:
 * Free (built in Windows Client OS)
 * Built on Remote Desktop Services (even using *mstsc.exe* client to connect)
-* Works fine with Windows 10 clients, both AAD joined and Hybrid joined (not having AD only clients to test)
+* Works fine with Windows 10 clients, both AAD joined and Hybrid joined (assuming AD only clients as well, but not having such client for testing)
 
 ## Cons:
 * Important: In unattended mode, Shadowing offers no indication that console is being shadowed (remotely watched) and therefore might only be used on non-sensitive machines where this does not cause a security concern (e.g. Windows 10 kiosk machines on the plant shop floor etc)
@@ -31,35 +31,42 @@ Each of these modes might be configured for Full Control or View Session only.
 # Enabling Shadowing on the remote computer
 The scripts below configure Shadowing for the *Full control without user approval* scenario (unattended mode).
 
-For Attended mode (with user approval), there are few modifications needed to the scripts:
-- removing creation of the scheduled task "Disable Lock Screen" that ensure the screen is never locked,
-- removing "AllowLockScreen" registry key that is disabling Lock screen,
-- and changing the "Shadow" registry value from "2" (*Full control without user approval*) to either "1" (*Full control with user’s permission*) or "3" (*View session with user’s permission*)
+> For Attended mode (with user approval), there are few modifications needed to the scripts:
+> - removing creation of the scheduled task "Disable Lock Screen" that ensure the screen is never locked,
+> - removing "AllowLockScreen" registry key that is disabling Lock screen and
+> - changing the "Shadow" registry value from "2" (*Full control without user approval*) to either "1" (*Full control with user’s permission*) or "3" (*View session with user’s permission*)
 
 
 ## Enabling required services on the Windows client
-If you want to enable Shadowing using Intune, you can use these proactive remediations. Apart from enabling Shadowing, the script disables Lock screen functionality:
+If you want to enable Shadowing using Intune, you can use these proactive remediations. Apart from enabling Shadowing, the script disables Lock screen functionality. The scripts run in SYSTEM context (Run this script using the logged-on credentials: No).
 * [Proactive remediation - RemoteDesktopShadowing-Enable - Detection](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Detection%20%5Bpublic%5D.ps1)
 * [Proactive remediation - RemoteDesktopShadowing-Enable - Remediation](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/Proactive%20remediation%20-%20RemoteDesktopShadowing-Enable%20-%20Remediation%20%5Bpublic%5D.ps1)
 
 ### How to verify Shadowing is enabled on the target computer
-1.	Check if the following registry entries are present:
+1. Check if the following registry entries are present:
 
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server]
-"AllowRemoteRPC"=dword:00000001
+`[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server]`
 
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services]
-"Shadow"=dword:00000002
+`"AllowRemoteRPC"=dword:00000001`
 
-The allowed values are:
-	0 – disable remote control;
-	1 — full control with user’s permission;
-	2 — full control without user’s permission;
-	3 — view session with user’s permission;
-	4 — view session without user’s permission.
+`[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services]`
 
-[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData]
-"AllowLockScreen"=dword:00000000
+`"Shadow"=dword:00000002`
+
+> The allowed values for "Shadow" are:
+
+> 0 – disable remote control;
+
+> 1 — full control with user’s permission;
+
+> 2 — full control without user’s permission;
+
+> 3 — view session with user’s permission;
+
+> 4 — view session without user’s permission.
+
+`[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData]`
+`"AllowLockScreen"=dword:00000000`
 
 2.	Verify in the Task Scheduler the existence of the scheduled task “Disable Lock Screen”. It runs on user logon and after the session is unlocked and re-sets "AllowLockScreen"=dword:00000000 (otherwise the value is changed to “1“ by the system).
 
