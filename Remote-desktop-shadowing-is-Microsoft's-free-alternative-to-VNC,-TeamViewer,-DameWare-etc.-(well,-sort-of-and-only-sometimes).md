@@ -142,6 +142,7 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 3. Start **Windows Defender Firewall with Advanced Security console** - *wf.msc* (Run As Administrator) and in Monitoring -> Firewall, check the firewall rules "Remote Desktop - Shadow (TCP-In) - %SystemRoot%\system32\RdpSa.exe" and  "File and Printer Sharing (SMB-In) - 445/tcp" are enabled.
 
 
+4. Ensure that Windows service *Remote Desktop Services* (TermService) on the remote machine is running. 
 
 
 ## Launching Shadowing session
