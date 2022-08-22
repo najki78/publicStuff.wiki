@@ -207,6 +207,11 @@ Still working on this one, suspecting local firewall related issues. If you have
 Use IP address of the device instead of the device name (Netbios or FQDN). The LaunchShadowSession script uses IP address and hopefully you never see such an error.
 
 
+## After connecting, I can move the cursor or type, but the image is distorted making Shadowing unusable. How to fix it?
+I wish I knew! The issue appears sporadically, so far I noticed only while shadowing VMware virtual machines. If you encounter the same in the different circumstances or even find the fix, please share.
+
+![image](https://user-images.githubusercontent.com/48955715/185965630-8b6a7113-66db-41d3-ae56-27de5aba8312.png)
+
 
 # All links mentioned in the article:
 <https://social.technet.microsoft.com/wiki/contents/articles/19804.remote-desktop-services-session-shadowing.aspx>
