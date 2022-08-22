@@ -187,9 +187,16 @@ Most probably the console user session got stuck when logging off, the console s
 ![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
 
 To forcibly log off the console session on the remote machine, start *cmd.exe* with the credentials of the account that is a member of local Administrators group on the remote machine:
-> Run “quser console /server:<remote machine name>” command.
+> Run *quser console /server:remote_machine_name* command.
+
 > Identify session ID associated with console session.
-> Run “logoff <sessionID> /server:<remote machine name>”.
+
+> Run *logoff sessionID /server:remote_machine_name*.
+
+
+## **Shadow Error: The version of Windows running on this server does not support user shadowing.**
+If you are seeing such an error, even if 445/tcp is Open and we can query console session ID, first try to start TermService service on the remote machine. 
+![image](https://user-images.githubusercontent.com/48955715/185923509-df707471-c867-4134-bf6f-1694b4da9c83.png)
 
 
 ## **Error 0x000006BA enumerating sessionnames, Error [1722]:The RPC server is unavailable.** when establishing shadowing session
