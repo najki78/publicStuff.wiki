@@ -180,9 +180,10 @@ Disable screen saver on the device. We had a case opened with Microsoft Support 
 ![image](https://user-images.githubusercontent.com/48955715/185445375-a327717a-3532-4765-acbd-d38d38d604b3.png)
 
 
-
-## I am getting Shadow Error message while connecting. How to fix it?
+## I am getting "Shadow Error: Unspecified error." message while connecting. How to fix it?
 Most probably the console user session got stuck when logging off, the console session must be forcibly logged off. 
+
+Also check the value of *EnableHardwareMode* key in HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\. The issue often appears, if the value is 0 (disabled HW acceleration). Change the value to 1 (enable HW acceleration).
 
 ![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
 
@@ -194,21 +195,28 @@ To forcibly log off the console session on the remote machine, start *cmd.exe* w
 > Run *logoff sessionID /server:remote_machine_name*.
 
 
-## **Shadow Error: The version of Windows running on this server does not support user shadowing.**
-If you are seeing such an error, even if 445/tcp is Open and we can query console session ID, first try to start TermService service on the remote machine. 
+## "Shadow Error: The version of Windows running on this server does not support user shadowing."
+If you are seeing such an error, even if 445/tcp is Open and we can query console session ID, first try to start Windows service *Remote Desktop Services* (TermService) on the remote machine. 
+
 ![image](https://user-images.githubusercontent.com/48955715/185923509-df707471-c867-4134-bf6f-1694b4da9c83.png)
 
 
-## **Error 0x000006BA enumerating sessionnames, Error [1722]:The RPC server is unavailable.** when establishing shadowing session
+## "Error 0x000006BA enumerating sessionnames, Error [1722]:The RPC server is unavailable."
 Still working on this one, suspecting local firewall related issues. If you have an idea, please share in the comments.
 
 
-## **Error 0x00000721 enumerating sessionnames, Error [1825]:A security package specific error occurred.** when establishing shadowing session 
+## "Error 0x00000721 enumerating sessionnames, Error [1825]:A security package specific error occurred."
 Use IP address of the device instead of the device name (Netbios or FQDN). The LaunchShadowSession script uses IP address and hopefully you never see such an error.
 
 
 ## After connecting, I can move the cursor or type, but the image is distorted making Shadowing unusable. How to fix it?
-I wish I knew! The issue appears sporadically, so far I noticed only while shadowing VMware virtual machines. If you encounter the same in the different circumstances or even find the fix, please share.
+I wish I knew! The issue appears sporadically, so far I noticed only while shadowing VMware virtual machines. 
+
+Sometimes the error message is displayed on the console of the remote machine:
+
+![image](https://user-images.githubusercontent.com/48955715/185966964-b104b4ef-5954-45c2-8934-7b40f78a6d28.png)
+
+If you encounter the same in the different circumstances or even find the fix, please share.
 
 ![image](https://user-images.githubusercontent.com/48955715/185965630-8b6a7113-66db-41d3-ae56-27de5aba8312.png)
 
