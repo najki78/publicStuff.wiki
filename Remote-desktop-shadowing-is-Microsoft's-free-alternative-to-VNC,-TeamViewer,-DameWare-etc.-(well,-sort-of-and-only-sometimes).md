@@ -173,7 +173,8 @@ If you can do without a fancy GUI application and are fine with text mode interf
 
 # Troubleshooting
 ## I cannot interact with the session anymore. What happened?
-Usually this shows up if you happen to initiate shadowing only seconds after the console user started to log in, if you suspect that that is the case, wait for a minute or two and the remote screen will appear. However more likely, the screen saver kicked in and locked the console user session. You cannot continue unless someone physically unlocks the computer (or you forcibly log off the session). 
+Usually this shows up if you happen to initiate shadowing only seconds after the console user started to log in. If you suspect that is the case, wait for a minute or two and the remote screen will appear. 
+More likely however, the screen saver or lock screen kicked in and locked the console session. You cannot continue unless someone stops the screen saver or unlocks the computer. You might forcibly log off the session, however someone physically at the console has to logs in. 
 
 
 Disable (or change) screen saver on the device. We had a case opened with Microsoft Support to solve the issue, however screen savers are no longer supported, therefore no luck. Officially, the screen saver should not block remote desktop shadowing, apparently sometimes it does.
