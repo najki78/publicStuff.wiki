@@ -182,12 +182,16 @@ Disable screen saver on the device. We had a case opened with Microsoft Support 
 
 
 ## I am getting "Shadow Error: Unspecified error." message while connecting. How to fix it?
-Most probably the console user session got stuck when logging off, the console session must be forcibly logged off. 
+Check the value of *EnableHardwareMode* key in HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\ on the remote machine. The issue often appears, if the value is 0 (disabled HW acceleration). Change the value to 1 (enable HW acceleration).
 
-Also check the value of *EnableHardwareMode* key in HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\ on the remote machine. The issue often appears, if the value is 0 (disabled HW acceleration). Change the value to 1 (enable HW acceleration).
+`[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services]`
+
+`"EnableHardwareMode"=dword:00000001`
 
 ![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
 
+
+Or the console user session got stuck when logging off, the console session must be forcibly logged off. 
 To forcibly log off the console session on the remote machine, start *cmd.exe* with the credentials of the account that is a member of local Administrators group on the remote machine:
 > Run *quser console /server:remote_machine_name* command.
 
