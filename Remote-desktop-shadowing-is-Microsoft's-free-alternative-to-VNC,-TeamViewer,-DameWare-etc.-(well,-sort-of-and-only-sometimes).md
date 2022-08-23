@@ -184,7 +184,7 @@ Disable screen saver on the device. We had a case opened with Microsoft Support 
 ## I am getting "Shadow Error: Unspecified error." message while connecting. How to fix it?
 Most probably the console user session got stuck when logging off, the console session must be forcibly logged off. 
 
-Also check the value of *EnableHardwareMode* key in HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\. The issue often appears, if the value is 0 (disabled HW acceleration). Change the value to 1 (enable HW acceleration).
+Also check the value of *EnableHardwareMode* key in HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\ on the remote machine. The issue often appears, if the value is 0 (disabled HW acceleration). Change the value to 1 (enable HW acceleration).
 
 ![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
 
@@ -210,16 +210,24 @@ Still working on this one, suspecting local firewall related issues. If you have
 Use IP address of the device instead of the device name (Netbios or FQDN). The LaunchShadowSession script uses IP address and hopefully you never see such an error.
 
 
-## After connecting, I can move the cursor or type, but the image is distorted making Shadowing unusable. How to fix it?
-I wish I knew! The issue appears sporadically, so far I noticed only while shadowing VMware virtual machines. 
+## After connecting, I can move the cursor or type, but the image is both distorted and frozen making Shadowing unusable. How to fix it?
+I wish I knew! The issue appears sporadically, so far I noticed only while shadowing VMware virtual machines. Currently working on the case with Microsoft Support.
 
-Sometimes the error message is displayed on the console of the remote machine:
+![image](https://user-images.githubusercontent.com/48955715/185965630-8b6a7113-66db-41d3-ae56-27de5aba8312.png)
+
+Most of times the error message is displayed on the console of the remote machine:
 
 ![image](https://user-images.githubusercontent.com/48955715/185966964-b104b4ef-5954-45c2-8934-7b40f78a6d28.png)
 
-If you encounter the same in the different circumstances or even find the fix, please share.
+And after you close shadowing session, you will not be able to initiate a new one, until you restart the remote machine. When trying you might get various error messages, such as:
 
-![image](https://user-images.githubusercontent.com/48955715/185965630-8b6a7113-66db-41d3-ae56-27de5aba8312.png)
+![image](https://user-images.githubusercontent.com/48955715/186122158-24fc8672-dd64-41e5-b682-cf7438884f8c.png)
+
+or 
+
+![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
+
+If you encounter the same in the different circumstances or even find the fix, please share.
 
 
 # All links mentioned in the article:
