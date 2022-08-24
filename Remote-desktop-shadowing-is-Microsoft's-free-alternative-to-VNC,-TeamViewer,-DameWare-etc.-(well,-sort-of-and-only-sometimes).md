@@ -122,7 +122,6 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 
 `"Shadow"=dword:00000002`
 
-
 > The allowed values for "Shadow" are:
 
 > 0 – disable remote control;
@@ -172,12 +171,13 @@ If you can do without a fancy GUI application and are fine with text mode interf
 
 
 # Troubleshooting
-## I cannot interact with the session anymore. What happened?
-Usually this shows up if you happen to initiate shadowing only seconds after the console user started to log in. If you suspect that is the case, wait for a minute or two and the remote screen will appear. 
-More likely however, the screen saver or lock screen kicked in and locked the console session. You cannot continue unless someone stops the screen saver or unlocks the computer. You might forcibly log off the console session remotely, however someone physically at the console has to logs in to use shadowing. 
+## I see pause symbol in the shadowing window and I cannot interact with the session. What happened?
+This shows up if you happen to initiate shadowing only seconds after the console user started to log in. If you suspect that is the case, wait for a minute or two and the remote screen will appear. 
+
+More likely however, the screen saver kicked in or the lock screen locked the console session. You cannot continue unless someone stops the screen saver or unlocks the computer. You might forcibly log off the console session remotely, however someone physically at the console has to logs in to use shadowing again. 
 
 
-**Recommendation:** Disable (or change) screen saver on the device. We had a case opened with Microsoft Support to solve the issue, however screen savers are no longer supported, therefore no luck. Officially, the screen saver should not block remote desktop shadowing, apparently sometimes it does. We tried a workaround, to remotely kill the screen saver process, but we fail to do it on AAD Joined devices due to lack of WinRM support.
+**Recommendation:** Disable (or change) screen saver on the device. We had a case opened with Microsoft Support to solve the issue, however since screen savers are no longer supported, we had no luck. Officially, the screen saver *should not* block remote desktop shadowing, from experience though, it sometimes does. We tried a workaround by remotely terminating the screen saver process, this approach failed on AAD Joined devices due to the lack of WinRM support.
 
 ![image](https://user-images.githubusercontent.com/48955715/185445375-a327717a-3532-4765-acbd-d38d38d604b3.png)
 
