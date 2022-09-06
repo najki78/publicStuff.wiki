@@ -215,8 +215,9 @@ Still working on this one, suspecting local firewall related issues. If you have
 Use IP address of the device instead of the device name (Netbios or FQDN). The LaunchShadowSession script uses IP address and hopefully you never see such an error.
 
 
+
 ## After connecting, I can move the cursor or type, but the image is both distorted and frozen making Shadowing unusable. How to fix it?
-I wish I knew! The issue appears sporadically, so far I noticed only while shadowing VMware virtual machines. Currently working on the case with Microsoft Support.
+The example of a skewed image: 
 
 ![image](https://user-images.githubusercontent.com/48955715/185965630-8b6a7113-66db-41d3-ae56-27de5aba8312.png)
 
@@ -232,7 +233,17 @@ or
 
 ![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
 
-If you encounter the same in the different circumstances or even find the fix, please share.
+If you encounter the issue, open _gpedit.msc_ on the target machine, and navigate to Computer Configuration\ Administrative Templates\ Windows Components\ Remote Desktop Services\ Remote Desktop Session Host\ Remote Session Environment.
+
+Ensure these policies are set as **Not configured ** (or **Disabled**):
+* Use hardware graphics adapters for all Remote Desktop Services sessions
+* Configure H.264/AVC 444 hardware encoding for Remote Desktop Connections
+* Prioritize H.264/AVC 444 graphics mode for Remote Desktop Connections
+
+![image](https://user-images.githubusercontent.com/48955715/188625291-13930b5a-035c-4f1c-8648-0784199a9c43.png)
+
+
+Thanks goes to Dragos Ioan Coste from Microsoft Support for the fix!
 
 
 # All links mentioned in the article:
