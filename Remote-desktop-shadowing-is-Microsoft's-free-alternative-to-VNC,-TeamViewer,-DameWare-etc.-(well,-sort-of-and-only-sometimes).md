@@ -4,13 +4,18 @@ Remote desktop services shadowing (from now on *Shadowing*) is one of the lesser
 It allows IT personnel to view (and interact with) the remote desktop while letting the screen visible to the personnel behind the console.
 Unlike _mstsc /console_, it does not lock the console view for locally logged on user, letting both local console user and remote user to see the console screen simultaneously.
 
+If you ask _Why not to use Quick Assist or any other remote control tool?_, you ask the right question. 
+
+The key strength of Shadowing though is its **Unattended mode**. When you need to remotely control **unsupervised** machines, without waiting for the user approval to accept the remote control connection. 
+
+Although Shadowing is possible in **Attended mode** as well (requiring remote user approval), due to the complexity of the configuration, instead of Shadowing, I would still recommend Microsoft's Quick Assist free remote control solution.
+
 
 ## When does it make sense to use Shadowing instead of the commercial software?
 - When you do not want to lose money on the commercial software
 - When you are fine with only core functionality and no additional bells and whistles
 - For scenarios benefiting from the Unattended mode (remotely connecting to unsupervised machines with configured autologon, kiosks, machines on the plant shop floor, shared machines etc)
 
-> For Attended mode, requiring user approval, I would suggest Microsoft's Quick Assist as free remote control solution.
 
 
 ## Operational modes
