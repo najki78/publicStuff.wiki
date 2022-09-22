@@ -229,6 +229,16 @@ It indicates either that no user logged is on at the console of the remote machi
 Note: Membership in Remote Desktop Users group does not grant permissions to connect using Shadowing (only membership in Administrators group does). It only allows to list the current session on the remote machine.
 
 
+
+## "Shadow Error: Access is denied."
+The error indicates that the user you run the LaunchShadowSession script under is not member of Administrators group on the remote machine.
+
+![image](https://user-images.githubusercontent.com/48955715/191732036-48c04356-e6d1-4017-99de-14ee647280da.png)
+
+
+
+
+
 ## After connecting, I can move the cursor or type, but the image is both distorted and frozen making Shadowing unusable. How to fix it?
 The example of a skewed image: 
 
