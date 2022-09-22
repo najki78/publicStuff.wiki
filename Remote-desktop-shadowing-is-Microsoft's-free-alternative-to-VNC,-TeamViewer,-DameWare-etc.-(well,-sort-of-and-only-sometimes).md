@@ -152,11 +152,16 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 
 ## Granting special permissions to use Shadowing
 In its default settings, only members of Administrators group on the remote machine are able to connect using Shadowing.
-In case you need to grant permissions to connect using Shadowing to other account, not a member of Administrators group, add special permissions to it:
+In case you need to grant permissions to connect using Shadowing to other account, not a member of Administrators group, add special permissions to it.
+Important: The example below does not work for granting permissions to Azure AD group, only Azure AD user (currently we have an opened ticket with Microsoft about it, this article will be updated once the ticket is closed).
 
 * Retrieve the configuration of special permissions: `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor`
 
 * Set special permissions to connect using Shadowing (an example for Azure AD account): `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\adminUser@mydomain.com",2`
+or if you prefer PowerShell:
+`$WIN32_TSPermissionsSetting = get-ciminstance -namespace root\cimv2\terminalservices -class WIN32_TSPermissionsSetting | Where-Object TerminalName -EQ "console"`
+`$WIN32_TSPermissionsSetting | Invoke-CimMethod -MethodName AddAccount -Arguments @{AccountName="AzureAD\adminUser@mydomain.com";PermissionPreSet=2}`
+
 
 * If you are wondering what is the value of "2" for in the command above, there are different values for AddAccount available, but only "2" grants sufficient permissions to both list sessions and connect using Shadowing:
 [https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount](https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount)
