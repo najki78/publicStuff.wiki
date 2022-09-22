@@ -221,7 +221,7 @@ Use IP address of the device instead of the device name (Netbios or FQDN). The L
 
 
 
-## "Error message 'No User exists for console'"
+## Error message: 'No User exists for console'
 The error might be displayed after calling *quser console /server:remote_machine_name* within LaunchShadowSession script.
 
 It indicates either that no user logged is on at the console of the remote machine or the user you run the LaunchShadowSession script under is not member of either Administrators or Remote Desktop Users group(s) on the remote machine.
