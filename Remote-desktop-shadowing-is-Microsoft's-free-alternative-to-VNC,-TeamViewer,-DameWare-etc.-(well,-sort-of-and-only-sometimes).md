@@ -36,7 +36,7 @@ Each of these modes might be configured for **Full Control** or **View Session**
 * **Important:** In unattended mode, Shadowing offers no indication that console is being shadowed (remotely watched) and therefore might only be used on non-sensitive machines where this does not cause a security concern (e.g. shared Windows 10 machines on the shop floor etc)
 * In unattended mode, Shadowing requires that *someone* is logged on to the console (if the console is logged off, you can still use traditional *mstsc /console* Remote Desktop, if enabled)
 * The console session cannot be locked (you have to ensure lock screen is disabled - proactive remediation script below handles that)
-* Access is allowed only to members of local Administrators on the remote machine (there is a workaround using WMIC documented [here](http://microsoftplatform.blogspot.com/2013/07/detailed-walkthrough-on-remote-control.html), however I have not tested it myself, please leave a comment if you have)
+* Access is allowed only to members of local Administrators on the remote machine and/or by granting [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing)
 * No additional functionality comparing to 3rd party products (no chat with console user, file transfer etc)
 * The feature is unreliable at times (local firewall issue or providing distorted image when Shadowing)
 
@@ -156,7 +156,7 @@ In case you need to grant permissions to connect using Shadowing to other accoun
 
 Retrieve the configuration of special permissions: `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor`
 
-Set special permissions to connect using Shadowing (an example for Azure AD account): `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\AzureAccountName@AADdomain.com",2`
+Set special permissions to connect using Shadowing (an example for Azure AD account): `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\adminUser@mydomain.com",2`
 
 If you are wondering what is the value of "2" for in the command above, there are different values for AddAccount available, but only "2" grants sufficient permissions to both list sessions and connect using Shadowing:
 [https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount](https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount)
@@ -183,11 +183,11 @@ If you can do without a fancy GUI application and are fine with text mode interf
 `Invoke-ps2exe "LaunchShadowSession [public].ps1"`
 
 
-3. Once you have your LaunchShadowSession.exe ready, start it with the credentials that are member of the local Administrators group on the remote machine. If your locally logged on user is a member of the remote machine Administrators group, go ahead and start *LaunchShadowSession.exe*. 
+3. Once you have your LaunchShadowSession.exe ready, start it with the credentials that are member of the local Administrators group on the remote machine. If your locally logged on user is a member of the remote machine Administrators group (or has granted [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing)), go ahead and start *LaunchShadowSession.exe*. 
 
 > If not and you need to start LaunchShadowSession.exe under different credentials:
 > - Hold Shift key and right click on the launchShadowSession.exe file. From the right-click context menu, select Run as different user. 
-> - Enter the credentials of the account that is a member of local Administrators group on the remote machine. If such account is in AzureAD, use the form AzureAD\userPrincipalName (e.g. AzureAD\adminUser@mydomain.com).
+> - Enter the credentials of the account that is a member of local Administrators group on the remote machine (or has granted [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing)). If such account is in AzureAD, use the form AzureAD\userPrincipalName (e.g. AzureAD\adminUser@mydomain.com).
 > - Enter the name / IP address of the remote machine. The shadowing session will be initiated. The console user will NOT be notified you have started to shadow him/her.
 
 **Tip:** To disconnect from a user session and exit the Shadow mode, press ALT+* on your machine or Ctrl+* on the remote machine (if no alternative combinations are set).
@@ -247,9 +247,9 @@ The error might be displayed after calling *quser console /server:remote_machine
 
 It indicates either:
 - no user is logged on at the console of the remote machine or,
-- the user you run the LaunchShadowSession script under is not neither member of either Administrators, Remote Desktop Users group(s) on the remote machine nor has been granted special permissions to list sessions on the target machine. 
+- the user you run the LaunchShadowSession script under is not neither member of either Administrators, Remote Desktop Users group(s) on the remote machine nor has been granted [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing) to list sessions on the target machine. 
 
-Note: Membership in Remote Desktop Users group does not grant permissions to connect using Shadowing (only membership in Administrators group does and/or granting special access does). It only allows to list the current session on the remote machine.
+Note: Membership in Remote Desktop Users group does not grant permissions to connect using Shadowing (only membership in Administrators group does and/or granting [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing) does). Membership in Remote Desktop Users group only allows to list the current session on the remote machine (and connect using regular Remote Desktop session).
 
 
 
