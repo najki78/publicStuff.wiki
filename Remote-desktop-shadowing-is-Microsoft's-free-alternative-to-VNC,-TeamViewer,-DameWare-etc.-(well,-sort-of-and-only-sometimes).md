@@ -254,7 +254,7 @@ Note: Membership in Remote Desktop Users group does not grant permissions to con
 
 
 ## "Shadow Error: Access is denied."
-The error indicates that the user you run the LaunchShadowSession script under is not member of Administrators group on the remote machine.
+The error indicates that the user you run the LaunchShadowSession script under is not member of Administrators group on the remote machine, nor has [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing) applied.
 
 ![image](https://user-images.githubusercontent.com/48955715/191732036-48c04356-e6d1-4017-99de-14ee647280da.png)
 
