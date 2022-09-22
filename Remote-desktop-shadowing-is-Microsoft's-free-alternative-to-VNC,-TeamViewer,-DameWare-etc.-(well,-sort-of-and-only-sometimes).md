@@ -149,6 +149,27 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 4. Ensure that Windows service *Remote Desktop Services* (TermService) on the remote machine is running. 
 
 
+
+## Granting special permissions to use Shadowing
+In its default settings, only members of Administrators group on the remote machine are able to connect using Shadowing.
+In case you need to grant permissions to connect using Shadowing to other account, not a member of Administrators group, add special permissions to it:
+
+Retrieve configuration of special permissions: **wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor**
+
+Set special permissions to connect using Shadowing (an example for Azure AD account): wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\AzureAccountName@AADdomain.com",2
+
+FYI: If you are wondering what is the value of "2" for in the command above, there are different values for AddAccount available, but only "2" grants sufficient permissions to both list sessions and connect using Shadowing:
+[https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount]
+
+Reset values to default: wmic /namespace:\\root\CIMV2\TerminalServices PATH Win32_TSPermissionsSetting WHERE (TerminalName like 'console') CALL RestoreDefaults
+
+Always logoff the current session on the remote machine for the changes to take effect.
+
+
+
+
+
+
 ## Launching Shadowing session
 If you can do without a fancy GUI application and are fine with text mode interface, after enabling Shadowing on the remote machine(s), follow these steps to initiate Shadowing connection from your computer:
 
@@ -224,9 +245,11 @@ Use IP address of the device instead of the device name (Netbios or FQDN). The L
 ## Error message: 'No User exists for console'
 The error might be displayed after calling *quser console /server:remote_machine_name* within LaunchShadowSession script.
 
-It indicates either that no user logged is on at the console of the remote machine or the user you run the LaunchShadowSession script under is not member of either Administrators or Remote Desktop Users group(s) on the remote machine.
+It indicates either:
+- no user is logged on at the console of the remote machine or,
+- the user you run the LaunchShadowSession script under is not neither member of either Administrators, Remote Desktop Users group(s) on the remote machine nor has been granted special permissions to list sessions on the target machine. 
 
-Note: Membership in Remote Desktop Users group does not grant permissions to connect using Shadowing (only membership in Administrators group does). It only allows to list the current session on the remote machine.
+Note: Membership in Remote Desktop Users group does not grant permissions to connect using Shadowing (only membership in Administrators group does and/or granting special access does). It only allows to list the current session on the remote machine.
 
 
 
@@ -234,8 +257,6 @@ Note: Membership in Remote Desktop Users group does not grant permissions to con
 The error indicates that the user you run the LaunchShadowSession script under is not member of Administrators group on the remote machine.
 
 ![image](https://user-images.githubusercontent.com/48955715/191732036-48c04356-e6d1-4017-99de-14ee647280da.png)
-
-
 
 
 
