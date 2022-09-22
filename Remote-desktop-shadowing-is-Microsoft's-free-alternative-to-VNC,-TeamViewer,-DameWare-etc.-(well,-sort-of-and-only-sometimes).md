@@ -287,7 +287,7 @@ or
 
 **Unfortunately does not help in all cases:** If you encounter the issue, open _gpedit.msc_ on the target machine, and navigate to Computer Configuration\ Administrative Templates\ Windows Components\ Remote Desktop Services\ Remote Desktop Session Host\ Remote Session Environment.
 
-Ensure these policies are set as **Not configured** (or **Disabled**):
+Ensure these policies are set as either **Not configured** or **Disabled**:
 * Use hardware graphics adapters for all Remote Desktop Services sessions
 * Configure H.264/AVC 444 hardware encoding for Remote Desktop Connections
 * Prioritize H.264/AVC 444 graphics mode for Remote Desktop Connections
