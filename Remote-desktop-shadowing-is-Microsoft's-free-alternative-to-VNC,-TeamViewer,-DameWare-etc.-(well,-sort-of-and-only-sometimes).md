@@ -203,7 +203,6 @@ If you can do without a fancy GUI application and are fine with text mode interf
 **Important:** If nobody is logged on the console or the device is locked, the shadowing session cannot be established.
 
 
-
 # Troubleshooting
 ## I see pause symbol in the shadowing window and I cannot interact with the session. What happened?
 This shows up if you happen to initiate shadowing only seconds after the console user started to log in. If you suspect that is the case, wait for a minute or two and the remote screen will appear. 
@@ -304,3 +303,7 @@ Thanks goes to Dragos Ioan Coste from Microsoft Support for the fix!
 <http://microsoftplatform.blogspot.com/2013/07/detailed-walkthrough-on-remote-control.html>
 
 <https://swarm.ptsecurity.com/remote-desktop-services-shadowing/>
+
+
+
+Link to the second part: [Remote desktop shadowing troubleshooting](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-troubleshooting)
