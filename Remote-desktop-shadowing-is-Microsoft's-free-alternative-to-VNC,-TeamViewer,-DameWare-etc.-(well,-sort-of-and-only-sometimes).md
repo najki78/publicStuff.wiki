@@ -156,7 +156,7 @@ In case you need to grant permissions to connect using Shadowing to other accoun
 
 Retrieve configuration of special permissions: **wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor**
 
-Set special permissions to connect using Shadowing (an example for Azure AD account): wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\AzureAccountName@AADdomain.com",2
+Set special permissions to connect using Shadowing (an example for Azure AD account): **wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\AzureAccountName@AADdomain.com",2**
 
 FYI: If you are wondering what is the value of "2" for in the command above, there are different values for AddAccount available, but only "2" grants sufficient permissions to both list sessions and connect using Shadowing:
 [https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount]
