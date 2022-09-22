@@ -154,14 +154,14 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 In its default settings, only members of Administrators group on the remote machine are able to connect using Shadowing.
 In case you need to grant permissions to connect using Shadowing to other account, not a member of Administrators group, add special permissions to it:
 
-Retrieve configuration of special permissions: **wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor**
+Retrieve the configuration of special permissions: `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor`
 
-Set special permissions to connect using Shadowing (an example for Azure AD account): **wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\AzureAccountName@AADdomain.com",2**
+Set special permissions to connect using Shadowing (an example for Azure AD account): `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\AzureAccountName@AADdomain.com",2`
 
-FYI: If you are wondering what is the value of "2" for in the command above, there are different values for AddAccount available, but only "2" grants sufficient permissions to both list sessions and connect using Shadowing:
+If you are wondering what is the value of "2" for in the command above, there are different values for AddAccount available, but only "2" grants sufficient permissions to both list sessions and connect using Shadowing:
 [https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount]
 
-Reset values to default: wmic /namespace:\\root\CIMV2\TerminalServices PATH Win32_TSPermissionsSetting WHERE (TerminalName like 'console') CALL RestoreDefaults
+Reset values to the default: `wmic /namespace:\\root\CIMV2\TerminalServices PATH Win32_TSPermissionsSetting WHERE (TerminalName like 'console') CALL RestoreDefaults`
 
 Always logoff the current session on the remote machine for the changes to take effect.
 
