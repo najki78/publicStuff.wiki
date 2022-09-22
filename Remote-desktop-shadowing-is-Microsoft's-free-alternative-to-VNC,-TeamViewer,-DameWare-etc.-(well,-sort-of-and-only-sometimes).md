@@ -154,7 +154,7 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 In its default settings, only members of Administrators group on the remote machine are able to connect using Shadowing.
 In case you need to grant permissions to connect using Shadowing to other account, not a member of Administrators group, add special permissions to it.
 
-**Important:** The example below does not work for granting permissions to Azure AD group, only Azure AD user (currently we have an opened ticket with Microsoft about it, this article will be updated once the ticket is closed).
+**Important:** The example below does not work for granting permissions to Azure AD group, only Azure AD user. We have an opened ticket with Microsoft about this inconvenience. The article will be updated once solved.
 
 * Retrieve the configuration of special permissions: 
 `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor`
@@ -285,7 +285,7 @@ or
 
 ![image](https://user-images.githubusercontent.com/48955715/185445837-8c1ecec1-5763-46a0-89ad-771dd36c878d.png)
 
-If you encounter the issue, open _gpedit.msc_ on the target machine, and navigate to Computer Configuration\ Administrative Templates\ Windows Components\ Remote Desktop Services\ Remote Desktop Session Host\ Remote Session Environment.
+**Unfortunately does not help in all cases:** If you encounter the issue, open _gpedit.msc_ on the target machine, and navigate to Computer Configuration\ Administrative Templates\ Windows Components\ Remote Desktop Services\ Remote Desktop Session Host\ Remote Session Environment.
 
 Ensure these policies are set as **Not configured** (or **Disabled**):
 * Use hardware graphics adapters for all Remote Desktop Services sessions
