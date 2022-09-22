@@ -156,16 +156,11 @@ In case you need to grant permissions to connect using Shadowing to other accoun
 Important: The example below does not work for granting permissions to Azure AD group, only Azure AD user (currently we have an opened ticket with Microsoft about it, this article will be updated once the ticket is closed).
 
 * Retrieve the configuration of special permissions: 
-
 `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" get StringSecurityDescriptor`
 
 * Set special permissions to connect using Shadowing (an example for Azure AD account): 
-
 `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "AzureAD\adminUser@mydomain.com",2`
-
-
-or if you prefer PowerShell:
-
+or if you prefer PowerShell (single line):
 `get-ciminstance -namespace root\cimv2\terminalservices -class WIN32_TSPermissionsSetting | Where-Object TerminalName -EQ "console" | Invoke-CimMethod -MethodName AddAccount -Arguments @{AccountName="AzureAD\adminUser@mydomain.com";PermissionPreSet=2}`
 
 
@@ -173,7 +168,6 @@ or if you prefer PowerShell:
 [https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount](https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tspermissionssetting-addaccount)
 
 * Reset values to the default: 
-
 `wmic /namespace:\\root\CIMV2\TerminalServices PATH Win32_TSPermissionsSetting WHERE (TerminalName like 'console') CALL RestoreDefaults`
 
 Always logoff the current session on the remote machine for the changes to take effect.
