@@ -166,9 +166,7 @@ Important: The example below does not work for granting permissions to Azure AD 
 
 or if you prefer PowerShell:
 
-`$WIN32_TSPermissionsSetting = get-ciminstance -namespace root\cimv2\terminalservices -class WIN32_TSPermissionsSetting | Where-Object TerminalName -EQ "console"`
-
-`$WIN32_TSPermissionsSetting | Invoke-CimMethod -MethodName AddAccount -Arguments @{AccountName="AzureAD\adminUser@mydomain.com";PermissionPreSet=2}`
+`get-ciminstance -namespace root\cimv2\terminalservices -class WIN32_TSPermissionsSetting | Where-Object TerminalName -EQ "console" | Invoke-CimMethod -MethodName AddAccount -Arguments @{AccountName="AzureAD\adminUser@mydomain.com";PermissionPreSet=2}`
 
 
 * If you are wondering what is the value of "2" for in the command above, there are different values for AddAccount available, but only "2" grants sufficient permissions to both list sessions and connect using Shadowing:
