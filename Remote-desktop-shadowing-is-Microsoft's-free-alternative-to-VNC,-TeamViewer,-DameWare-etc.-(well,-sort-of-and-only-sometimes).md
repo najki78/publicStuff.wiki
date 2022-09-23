@@ -182,13 +182,13 @@ Always logoff the current session on the remote machine for the changes to take 
 If you can do without a fancy GUI application and are fine with text mode interface, after enabling Shadowing on the remote machine(s), follow these steps to initiate Shadowing connection from your computer:
 
 
-1. Download [GitHub - Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/LaunchShadowSession%20%5Bpublic%5D.ps1) script.
+1. Download [GitHub - Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/LaunchShadowSession.ps1) script.
 
 2. Convert the script into an executable file: 
 
 `Install-Module ps2exe`
 
-`Invoke-ps2exe "LaunchShadowSession [public].ps1"`
+`Invoke-ps2exe "LaunchShadowSession.ps1"`
 
 
 3. Once you have your LaunchShadowSession.exe ready, start it with the credentials that are member of the local Administrators group on the remote machine. If your locally logged on user is a member of the remote machine Administrators group (or has granted [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing)), go ahead and start *LaunchShadowSession.exe*. 
