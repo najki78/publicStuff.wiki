@@ -152,7 +152,7 @@ Create a new Microsoft Defender Firewall Rule (in Microsoft Endpoint Manager adm
 
 ## Granting special permissions to use Shadowing
 In its default settings, only members of Administrators group on the remote machine are able to connect using Shadowing.
-In case you need to grant permissions to connect using Shadowing to other account, not a member of Administrators group, add special permissions to it.
+In case you need to grant permissions to connect using Shadowing to other account, not a member of Administrators group, grant it special permissions:
 
 **Important:** The example below does not work for granting permissions to Azure AD group, only Azure AD user. We have an opened ticket with Microsoft about this inconvenience. The article will be updated once solved.
 
