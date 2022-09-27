@@ -212,6 +212,7 @@ If you can do without a fancy GUI application and are fine with text mode interf
 
 <https://swarm.ptsecurity.com/remote-desktop-services-shadowing/>
 
+<http://woshub.com/rdp-session-shadow-to-windows-10-user/>
 
 
 # Link to the second part: [Remote desktop shadowing troubleshooting](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-troubleshooting)
