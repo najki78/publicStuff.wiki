@@ -212,6 +212,7 @@ If you can do without a fancy GUI application and are fine with text mode interf
 
 <https://swarm.ptsecurity.com/remote-desktop-services-shadowing/>
 
+And as a bonus, interesting article on monitoring Shadowing sessions and (if needed) notifying console user about being shadowed: 
 <http://woshub.com/rdp-session-shadow-to-windows-10-user/>
 
 
