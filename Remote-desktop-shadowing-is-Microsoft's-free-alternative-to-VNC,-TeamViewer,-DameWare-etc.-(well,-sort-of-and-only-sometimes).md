@@ -174,7 +174,15 @@ or if you prefer PowerShell (single line):
 Always logoff the current session on the remote machine for the changes to take effect.
 
 
+### Workaround - Granting special permissions to use Shadowing to Azure AD users
+Until Microsoft makes it possible to grant these special permissions to Azure AD group, use the workaround using a local group on the remote machine.
+1. On the remote machine, create a local group, e.g. `net localgroup RDS-Shadowing /add`
 
+2. Grant special permissions to a local group (logoff the console session and re-login for the change to take effect): `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "\RDS-Shadowing",2`
+
+3. Anytime in the future, add the Azure AD account(s) into a group: `net localgroup RDS-Shadowing /add AzureAD\nonAdminUser@mydomain.com`
+
+Note: I have not tested if it works, but alternatively we could add Azure AD group into a local group (instead of directly adding Azure AD user account into a local group).
 
 
 
