@@ -176,13 +176,39 @@ Always logoff the current session on the remote machine for the changes to take 
 
 ### Workaround - Granting special permissions to use Shadowing to Azure AD users
 Until Microsoft makes it possible to grant these special permissions to Azure AD group, use the workaround using a local group on the remote machine.
-1. On the remote machine, create a local group, e.g. `net localgroup RDS-Shadowing /add`
+1. On the remote machine, create a local group, for instance:
 
-2. Grant special permissions to a local group (logoff the console session and re-login for the change to take effect): `wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "\RDS-Shadowing",2`
+CMD: 
 
-3. Anytime in the future, add the Azure AD account(s) into a group: `net localgroup RDS-Shadowing /add AzureAD\nonAdminUser@mydomain.com`
+`net localgroup "Remote Console Users" /add /comment:"Group of users allowed to connect to the console using Remote Desktop Services Shadowing."`
 
-Note: I have not tested if it works, but alternatively we could add Azure AD group into a local group (instead of directly adding Azure AD user account into a local group).
+PowerShell: 
+
+`if (-not (Get-LocalGroup -Name "Remote Console Users" -ErrorAction SilentlyContinue)) { New-LocalGroup -Name "Remote Console Users" -Description "Users allowed to connect using RDS Shadowing." -ErrorAction SilentlyContinue }`
+
+2. Grant special permissions to a local group (logoff the console session and re-login for the change to take effect): 
+
+CMD: 
+
+`wmic /NameSpace:\\root\cimv2\TerminalServices PATH WIN32_TSPermissionsSetting.TerminalName="console" call AddAccount "\Remote Console Users",2`
+
+PowerShell: 
+
+`$WIN32_TSPermissionsSetting = get-ciminstance -namespace root\cimv2\terminalservices -class WIN32_TSPermissionsSetting | Where-Object TerminalName -EQ "console"`
+`$WIN32_TSPermissionsSetting | Invoke-CimMethod -MethodName AddAccount -Arguments @{AccountName="\Remote Console Users";PermissionPreSet=2} `
+
+3. Anytime in the future, add the Azure AD account(s) into a group: 
+
+CMD: 
+
+`net localgroup "Remote Console Users" /add AzureAD\nonAdminUser@mydomain.com`
+
+PowerShell:
+
+`Add-LocalGroupMember -Group "Remote Console Users" -Member "AzureAD\nonAdminUser@mydomain.com" -ErrorAction SilentlyContinue`
+
+
+Note: I have not tested if it works, but instead of directly adding Azure AD user account(s) into a local group, we could [add Azure AD group into a local group](https://jannikreinhard.com/2021/09/25/add-azure-ad-user-and-group-into-a-local-group).
 
 
 
