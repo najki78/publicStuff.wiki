@@ -28,17 +28,17 @@ Each of these modes might be configured for **Full Control** or **View Session**
 
 
 ## Pros:
-* Free (built in Windows Client OS)
-* Built on Remote Desktop Services (even using *mstsc.exe* client to connect) - although (surprisingly) doesn’t use RDP 3389/TCP port for incoming traffic
-* Works fine with Windows 10 clients, both AAD joined and Hybrid joined (assuming AD only clients as well, but not having such client for testing)
+* Free. Built in Windows Client OS.
+* Built on Remote Desktop Services (even using *mstsc.exe* client to connect) - although (surprisingly) doesn’t use RDP 3389/TCP port for incoming traffic.
+* Works fine with Windows 10 clients, both AAD joined and Hybrid joined (assuming AD only clients as well, but not having such client for testing).
 
 ## Cons:
-* **Important:** In unattended mode, Shadowing offers no indication that console is being shadowed (remotely watched) and therefore might only be used on non-sensitive machines where this does not cause a security concern (e.g. shared Windows 10 machines on the shop floor etc)
-* In unattended mode, Shadowing requires that *someone* is logged on to the console (if the console is logged off, you can still use traditional *mstsc /console* Remote Desktop, if enabled)
-* The console session cannot be locked (you have to ensure lock screen is disabled - proactive remediation script below handles that)
-* Access is allowed only to members of local Administrators on the remote machine and/or by granting [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing)
-* No additional functionality comparing to 3rd party products (no chat with console user, file transfer etc)
-* The feature is unreliable at times (local firewall issue or providing distorted image when Shadowing)
+* In **unattended mode**, by default, Shadowing offers no indication that console is being shadowed (remotely watched) and therefore might only be used on non-sensitive machines where this does not cause a security concern (e.g. shared Windows 10 machines on the shop floor etc). If, on the remote machine, you want the console user to be aware if the session is being shadowed, click [here](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#monitoring-shadowing-session-on-the-remote-machine) for more information.
+* In **unattended mode**, Shadowing requires that *someone* is logged on to the console. If the console is logged off, you can still use traditional *mstsc /console* Remote Desktop, if enabled.
+* The console session cannot be locked. You have to ensure lock screen is disabled (proactive remediation script below handles that).
+* Access is allowed only to members of local Administrators on the remote machine and/or by granting [special permissions](https://github.com/najki78/publicStuff/wiki/Remote-desktop-shadowing-is-Microsoft's-free-alternative-to-VNC,-TeamViewer,-DameWare-etc.-(well,-sort-of-and-only-sometimes)#granting-special-permissions-to-use-shadowing).
+* No additional functionality comparing to 3rd party products. No chat with console user, file transfer etc.
+* The feature might be unreliable at times, often due to the local firewall issue or providing distorted image when Shadowing.
 
 
 # Implementation
