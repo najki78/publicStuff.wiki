@@ -12,6 +12,31 @@ More likely however, the screen saver kicked in or the lock screen locked the co
 ![image](https://user-images.githubusercontent.com/48955715/185445375-a327717a-3532-4765-acbd-d38d38d604b3.png)
 
 
+## I am seeing "Shadow Error: The Group Policy setting is configured to require the user's consent. Verify the configuration of the policy setting." message while connecting. How to fix it?
+
+Set the following registry entry to one of these values and restart the device:
+
+`[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services]`
+
+`"Shadow"=dword:00000002`
+
+> 2 — full control without user’s permission;
+
+or 
+
+`"Shadow"=dword:00000004`
+
+> 4 — view session without user’s permission.
+
+
+
+![image](https://user-images.githubusercontent.com/48955715/203990276-da001aa2-8f9b-433d-9e01-b3b42ae70d21.png)
+
+
+
+
+
+
 ## I am getting "Shadow Error: Unspecified error." message while connecting. How to fix it?
 Check the value of *EnableHardwareMode* key in HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\ on the remote machine. The issue often appears, if the value is 0 (disabled HW acceleration). Change the value to 1 (enable HW acceleration).
 
