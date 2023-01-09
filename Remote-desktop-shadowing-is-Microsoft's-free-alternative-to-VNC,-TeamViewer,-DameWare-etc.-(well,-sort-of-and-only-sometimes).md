@@ -239,7 +239,7 @@ Note: I have not tested if it works, but instead of directly adding Azure AD use
 
 
 
-## Launching Shadowing session
+## Launching Shadowing session (command line)
 If you can do without a fancy GUI application and are fine with text mode interface, after enabling Shadowing on the remote machine(s), follow these steps to initiate Shadowing connection from your computer:
 
 
@@ -262,6 +262,27 @@ If you can do without a fancy GUI application and are fine with text mode interf
 **Tip:** To disconnect from a user session and exit the Shadow mode, press ALT+* on your machine or Ctrl+* on the remote machine (if no alternative combinations are set).
 
 **Important:** If nobody is logged on the console or the device is locked, the shadowing session cannot be established.
+
+
+## Launching Shadowing session (GUI)
+If you prefer GUI, I created a simple application to initiate Shadowing connection from your computer:
+
+![image](https://user-images.githubusercontent.com/48955715/211301471-83473789-1cc0-4f40-8c2f-b5d74bc1d4ef.png)
+
+
+1. Download [GitHub - Launching Shadowing session via Powershell](https://github.com/najki78/publicStuff/blob/main/RemoteDesktopShadowing/RDS-Shadowing-GUI%20%5Bpublic%5D.ps1) script.
+
+
+2. Convert the script into an executable file: 
+
+`Install-Module ps2exe`
+
+`Invoke-ps2exe "RDS-Shadowing-GUI [public].ps1" -requireAdmin -DPIAware -credentialGUI -title "Remote Desktop Services Shadowing GUI"`
+
+Note: The parameter -requireAdmin does require starting the app with local Admin privileges, if not required for your purposes, remove it when compiling EXE file.
+
+The rest is similar to the command line version.
+GUI version allows to store description with the device names (in the registry) and to initiate basic diagnostics for a device (to check if the required ports are opened etc). Double-click on the device name initiates Shadowing session.
 
 
 ## Monitoring Shadowing session on the remote machine
