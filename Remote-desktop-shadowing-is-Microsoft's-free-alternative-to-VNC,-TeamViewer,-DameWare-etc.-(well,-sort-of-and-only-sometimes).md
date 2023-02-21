@@ -195,6 +195,7 @@ CMD:
 PowerShell:
 
 `$WIN32_TSPermissionsSetting = get-ciminstance -namespace root\cimv2\terminalservices -class WIN32_TSPermissionsSetting | Where-Object TerminalName -EQ "console"`
+
 `$WIN32_TSPermissionsSetting | Invoke-CimMethod -MethodName RestoreDefaults`
 
 
@@ -222,6 +223,7 @@ CMD:
 PowerShell: 
 
 `$WIN32_TSPermissionsSetting = get-ciminstance -namespace root\cimv2\terminalservices -class WIN32_TSPermissionsSetting | Where-Object TerminalName -EQ "console"`
+
 `$WIN32_TSPermissionsSetting | Invoke-CimMethod -MethodName AddAccount -Arguments @{AccountName="\Remote Console Users";PermissionPreSet=2} `
 
 3. Add the Azure AD account(s) into a local group: 
