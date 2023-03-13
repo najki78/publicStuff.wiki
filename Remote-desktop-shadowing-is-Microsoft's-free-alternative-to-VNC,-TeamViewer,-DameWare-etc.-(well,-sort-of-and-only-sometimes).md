@@ -237,7 +237,7 @@ PowerShell:
 `Add-LocalGroupMember -Group "Remote Console Users" -Member "AzureAD\nonAdminUser@mydomain.com" -ErrorAction SilentlyContinue`
 
 
-Note: I have not tested if it works, but instead of directly adding Azure AD user account(s) into a local group, we could [add Azure AD group into a local group](https://jannikreinhard.com/2021/09/25/add-azure-ad-user-and-group-into-a-local-group).
+Note: Although, instead of directly adding Azure AD user account(s) into a local group, we might [add Azure AD group into a local group](https://jannikreinhard.com/2021/09/25/add-azure-ad-user-and-group-into-a-local-group). It seems however (and my testing confirms) that [when an Azure Active Directory group is added to the Remote Console Users group on a Windows device, it isn't honoured when the user that belongs to the Azure AD group logs in through Shadowing](https://learn.microsoft.com/en-us/windows/client-management/connect-to-remote-aadj-pc). I am opening a Support Case with Microsoft to find a workaround.
 
 
 
