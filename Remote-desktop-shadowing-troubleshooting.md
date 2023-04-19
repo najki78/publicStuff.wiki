@@ -88,6 +88,14 @@ The error indicates that the user you run the LaunchShadowSession script under i
 ![image](https://user-images.githubusercontent.com/48955715/191732036-48c04356-e6d1-4017-99de-14ee647280da.png)
 
 
+## "Shadow Error: You cannot shadow the specified session because that session is already being shadowed."
+
+Self-explanatory.
+
+![image](https://user-images.githubusercontent.com/48955715/233093093-2df30d1c-381a-4e83-96e8-377d8cecdef8.png)
+
+
+
 
 ## After connecting, I can move the cursor or type, but the image is both distorted and frozen making Shadowing unusable. How to fix it?
 The example of a skewed image: 
