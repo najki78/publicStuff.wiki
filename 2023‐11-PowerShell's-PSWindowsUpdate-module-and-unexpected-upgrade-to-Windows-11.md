@@ -8,19 +8,9 @@ Sorry, module don’t support it. In module I using builtin Windows Update API a
 
 
 
-
-Good news is that I have contacted the developer of the Powershell module we use to auto-update Shopfloor PCs and with his help, changed the update script to force Windows to stay on Windows 10 22H2. 
-This week, with Jens' help (Danke sehr!), we have performed successful testing both in my lab and on some of your Shopfloor machines.
-If there will be no objection, on Monday, I would like to re-enable the auto-update for a group of devices updating on Wednesday at 7AM (mostly Hannover). 
-
-
 eek's testing, Intune's Devices | Feature updates for Windows 10 and later feature is not reliable in stopping upgrade to Win 11.
-
-Therefore, for now for testing in Hannover (Intune-Patch-SF-AutoRestart-Day3-EVRWed7AM), I am applying Remediation 'Force Feature Update - Windows 10 22H2' that works nicely in preventing that:
 
 
 reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate /f /v TargetReleaseVersion /t REG_DWORD /d 1
-
 reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate /f /v TargetReleaseVersionInfo /t REG_SZ /d 22H2
-
 reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate /f /v ProductVersion /t REG_SZ /d "Windows 10"
