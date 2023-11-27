@@ -8,4 +8,6 @@
 
 ## Other
 
+* [2023-11 PowerShell's-PSWindowsUpdate-module-and-unexpected-upgrade-to-Windows-11](https://github.com/najki78/publicStuff/wiki/2023%E2%80%9011-PowerShell's-PSWindowsUpdate-module-and-unexpected-upgrade-to-Windows-11)
+
 * [Intune error when applying OMA URI LocalUsersAndGroups policy](https://github.com/najki78/publicStuff/wiki/Intune-error-when-applying-OMA-URI-LocalUsersAndGroups-policy)
